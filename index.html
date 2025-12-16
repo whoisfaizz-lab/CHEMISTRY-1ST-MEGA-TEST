@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemistry 1st Mega Test | Examify</title>
+    
+    <!-- Fonts: Poppins (Modern/Geometric) & Inter (Clean/Legible) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        chem: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9', // Sky Blue
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                        },
+                        organic: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6', // Violet
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            900: '#4c1d95',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-out forwards',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Print Styles */
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: white; }
+            .shadow-lg, .shadow-md, .shadow-sm, .hover\:shadow-lg { box-shadow: none !important; }
+            .card { border: 1px solid #ddd; break-inside: avoid; }
+            .animate-slide-up, .animate-fade-in { animation: none !important; opacity: 1 !important; transform: none !important; }
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Staggered Animation Delays */
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+
+        /* Smooth Hover Transitions */
+        .question-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .question-card:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans selection:bg-chem-100 selection:text-chem-900 antialiased">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 glass-effect border-b border-slate-200 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2 group cursor-pointer">
+                    <div class="p-1.5 bg-chem-50 rounded-lg group-hover:bg-chem-100 transition-colors">
+                        <i data-lucide="flask-conical" class="h-7 w-7 text-chem-600 transition-transform group-hover:rotate-12 duration-300"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading font-bold text-xl tracking-tight text-slate-900 leading-none">Examify</span>
+                        <span class="text-[0.65rem] font-bold text-chem-600 uppercase tracking-widest leading-none mt-0.5 font-heading">Powered by Faizan Ali</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="https://examifybyfaizan.vercel.app/" class="relative text-slate-600 hover:text-chem-600 transition-colors font-medium text-sm tracking-wide py-2 group font-heading">
+                        Dashboard
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-chem-600 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#" class="relative text-chem-600 font-bold text-sm tracking-wide py-2 font-heading">
+                        Tests
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-chem-600"></span>
+                    </a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="bg-slate-100 border border-slate-200 px-4 py-1.5 rounded-full flex items-center gap-2 text-sm font-bold text-slate-700 shadow-sm animate-pulse-slow">
+                        <i data-lucide="clock" class="h-4 w-4 text-chem-600"></i>
+                        <span id="timer" class="tabular-nums font-mono">01:30:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header / Hero -->
+    <header class="bg-white border-b border-slate-200 py-12 relative overflow-hidden">
+        <!-- Decorative background elements -->
+        <div class="absolute top-0 right-0 -mt-10 -mr-10 w-64 h-64 bg-chem-50 rounded-full blur-3xl opacity-60 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -mb-10 -ml-10 w-64 h-64 bg-organic-50 rounded-full blur-3xl opacity-60 pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10 animate-fade-in">
+            <span class="inline-block py-1.5 px-4 rounded-full bg-chem-50 border border-chem-100 text-chem-700 text-[10px] font-extrabold tracking-widest uppercase mb-4 shadow-sm font-heading">Mega Test Series</span>
+            <h1 class="text-4xl md:text-6xl font-black text-slate-900 mb-5 font-heading leading-tight">Chemistry 1st Mega Test</h1>
+            <!-- UPDATED SYLLABUS TEXT with Fixed Casing -->
+            <p class="text-lg md:text-xl text-slate-600 mb-8 font-light max-w-2xl mx-auto font-sans">Syllabus: Hydrocarbons, Fundamentals of Organic Compounds</p>
+            
+            <div class="flex flex-wrap justify-center gap-3 md:gap-6 text-sm text-slate-600 mb-8 font-medium font-heading">
+                <span class="flex items-center gap-2 bg-slate-50 px-4 py-2 rounded-lg border border-slate-200">
+                    <i data-lucide="file-text" class="h-4 w-4 text-chem-500"></i> Total Marks: 50
+                </span>
+                <span class="flex items-center gap-2 bg-slate-50 px-4 py-2 rounded-lg border border-slate-200">
+                    <i data-lucide="calendar" class="h-4 w-4 text-chem-500"></i> Session: 2026
+                </span>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-4 no-print">
+                <button onclick="window.print()" class="w-full md:w-auto group relative inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-8 py-3 rounded-xl transition-all shadow-lg hover:shadow-2xl hover:-translate-y-0.5 font-medium active:scale-95 active:bg-slate-950 cursor-pointer overflow-hidden font-heading">
+                    <span class="relative z-10 flex items-center gap-2">
+                        <i data-lucide="printer" class="h-4 w-4 transition-transform group-hover:scale-110"></i> Print Test Paper
+                    </span>
+                    <div class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
+                </button>
+
+                <a href="https://chat.whatsapp.com/GnV3XRUQuPbIObZyoFEGdx" target="_blank" class="w-full md:w-auto group relative inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white px-8 py-3 rounded-xl transition-all shadow-lg hover:shadow-2xl hover:-translate-y-0.5 font-medium active:scale-95 active:bg-[#1da851] cursor-pointer overflow-hidden font-heading">
+                    <span class="relative z-10 flex items-center gap-2">
+                        <svg class="h-4 w-4 fill-current transition-transform group-hover:scale-110" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--!Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4"/></svg>
+                        Submit Answers on WhatsApp
+                    </span>
+                    <div class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 py-12 space-y-12">
+
+        <!-- SECTION A: SHORT QUESTIONS -->
+        <section class="card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden opacity-0 animate-slide-up delay-100">
+            <div class="bg-gradient-to-r from-chem-700 to-chem-500 px-6 py-5 flex justify-between items-center text-white relative overflow-hidden">
+                <div class="absolute inset-0 bg-white/10 transform -skew-x-12 translate-x-full animate-[shimmer_2s_infinite]"></div>
+                <h2 class="text-xl md:text-2xl font-bold flex items-center gap-3 font-heading relative z-10">
+                    <i data-lucide="beaker" class="h-6 w-6 opacity-90"></i>
+                    Short Questions
+                </h2>
+                <span class="bg-white/20 px-3 py-1 rounded-full text-xs font-bold tracking-wider backdrop-blur-sm border border-white/20 font-heading">SECTION A</span>
+            </div>
+
+            <div class="p-6 md:p-10">
+                <div class="mb-8">
+                    <div class="flex items-center justify-center mb-8">
+                        <span class="bg-slate-50 border border-slate-200 text-slate-600 px-6 py-2 rounded-full font-bold text-sm shadow-sm uppercase tracking-wide">
+                            Attempt any 5 out of 7
+                        </span>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-1 gap-5">
+                        <!-- Q1 -->
+                        <div class="question-card bg-slate-50 border border-slate-100 border-l-[6px] border-l-chem-500 p-5 rounded-lg shadow-sm hover:shadow-md hover:bg-white group cursor-default">
+                            <span class="text-chem-600 font-extrabold text-xs mb-2 block tracking-wider group-hover:text-chem-700 transition-colors font-heading">QUESTION 01</span>
+                            <p class="font-medium text-slate-800 text-lg leading-relaxed font-sans">Explain why benzene undergoes substitution reactions rather than addition reactions.</p>
+                        </div>
+                        
+                        <!-- Q2 -->
+                        <div class="question-card bg-slate-50 border border-slate-100 border-l-[6px] border-l-chem-500 p-5 rounded-lg shadow-sm hover:shadow-md hover:bg-white group cursor-default">
+                            <span class="text-chem-600 font-extrabold text-xs mb-2 block tracking-wider group-hover:text-chem-700 transition-colors font-heading">QUESTION 02</span>
+                            <p class="font-medium text-slate-800 text-lg leading-relaxed font-sans">What is a free radical? Write the initiation step of chlorination of methane.</p>
+                        </div>
+                        
+                        <!-- Q3 -->
+                        <div class="question-card bg-slate-50 border border-slate-100 border-l-[6px] border-l-chem-500 p-5 rounded-lg shadow-sm hover:shadow-md hover:bg-white group cursor-default">
+                            <span class="text-chem-600 font-extrabold text-xs mb-2 block tracking-wider group-hover:text-chem-700 transition-colors font-heading">QUESTION 03</span>
+                            <p class="font-medium text-slate-800 text-lg leading-relaxed font-sans">Why are terminal alkynes acidic? Mention one reaction to support your answer.</p>
+                        </div>
+
+                        <!-- Q4 -->
+                        <div class="question-card bg-slate-50 border border-slate-100 border-l-[6px] border-l-chem-500 p-5 rounded-lg shadow-sm hover:shadow-md hover:bg-white group cursor-default">
+                            <span class="text-chem-600 font-extrabold text-xs mb-2 block tracking-wider group-hover:text-chem-700 transition-colors font-heading">QUESTION 04</span>
+                            <p class="font-medium text-slate-800 text-lg leading-relaxed font-sans">Define resonance and state its role in the stability of benzene.</p>
+                        </div>
+
+                        <!-- Q5 -->
+                        <div class="question-card bg-slate-50 border border-slate-100 border-l-[6px] border-l-chem-500 p-5 rounded-lg shadow-sm hover:shadow-md hover:bg-white group cursor-default">
+                            <span class="text-chem-600 font-extrabold text-xs mb-2 block tracking-wider group-hover:text-chem-700 transition-colors font-heading">QUESTION 05</span>
+                            <p class="font-medium text-slate-800 text-lg leading-relaxed font-sans">Differentiate between homolytic and heterolytic fission (one point each).</p>
+                        </div>
+
+                        <!-- Q6 -->
+                        <div class="question-card bg-slate-50 border border-slate-100 border-l-[6px] border-l-chem-500 p-5 rounded-lg shadow-sm hover:shadow-md hover:bg-white group cursor-default">
+                            <span class="text-chem-600 font-extrabold text-xs mb-2 block tracking-wider group-hover:text-chem-700 transition-colors font-heading">QUESTION 06</span>
+                            <p class="font-medium text-slate-800 text-lg leading-relaxed font-sans">What is electrophilic substitution? Name the catalyst used in the halogenation of benzene.</p>
+                        </div>
+
+                         <!-- Q7 -->
+                         <div class="question-card bg-slate-50 border border-slate-100 border-l-[6px] border-l-chem-500 p-5 rounded-lg shadow-sm hover:shadow-md hover:bg-white group cursor-default">
+                            <span class="text-chem-600 font-extrabold text-xs mb-2 block tracking-wider group-hover:text-chem-700 transition-colors font-heading">QUESTION 07</span>
+                            <p class="font-medium text-slate-800 text-lg leading-relaxed font-sans">What is ozonolysis? Name one product formed when ethene undergoes ozonolysis.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION B: LONG QUESTIONS -->
+        <section class="card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden opacity-0 animate-slide-up delay-200">
+            <div class="bg-gradient-to-r from-organic-700 to-organic-500 px-6 py-5 flex justify-between items-center text-white">
+                <h2 class="text-xl md:text-2xl font-bold flex items-center gap-3 font-heading">
+                    <i data-lucide="file-text" class="h-6 w-6 opacity-90"></i>
+                    Long Questions
+                </h2>
+                <span class="bg-white/20 px-3 py-1 rounded-full text-xs font-bold tracking-wider backdrop-blur-sm border border-white/20 font-heading">SECTION B</span>
+            </div>
+
+            <div class="p-6 md:p-10">
+                <div class="flex items-center justify-center mb-8">
+                    <span class="bg-slate-50 border border-slate-200 text-slate-600 px-6 py-2 rounded-full font-bold text-sm shadow-sm uppercase tracking-wide">
+                        Attempt any 2 out of 4
+                    </span>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- LQ 1 -->
+                    <div class="question-card p-6 rounded-xl border border-slate-200 hover:border-organic-300 hover:shadow-lg hover:bg-organic-50/10 transition-all bg-white">
+                        <div class="flex items-start gap-5">
+                            <div class="bg-slate-900 text-white h-10 w-10 flex items-center justify-center rounded-lg font-bold text-sm shrink-0 shadow-md font-heading">Q1</div>
+                            <div class="w-full">
+                                <h3 class="text-xl font-heading font-semibold text-slate-900 leading-snug mb-3">Free Radical Reactions</h3>
+                                <ul class="space-y-2 text-slate-700 font-sans">
+                                    <li class="flex gap-2"><span class="font-bold text-organic-600">a)</span> Define a free radical.</li>
+                                    <li class="flex gap-2"><span class="font-bold text-organic-600">b)</span> Explain initiation, propagation and termination steps of free radical substitution.</li>
+                                    <li class="flex gap-2"><span class="font-bold text-organic-600">c)</span> Why does this reaction occur in sunlight/UV light?</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LQ 2 -->
+                    <div class="question-card p-6 rounded-xl border border-slate-200 hover:border-organic-300 hover:shadow-lg hover:bg-organic-50/10 transition-all bg-white">
+                        <div class="flex items-start gap-5">
+                            <div class="bg-slate-900 text-white h-10 w-10 flex items-center justify-center rounded-lg font-bold text-sm shrink-0 shadow-md font-heading">Q2</div>
+                            <div>
+                                <h3 class="text-xl font-heading font-semibold text-slate-900 leading-snug">Explain hydrogenation and hydration reactions of ethyne with conditions.</h3>
+                            </div>
+                        </div>
+                    </div> 
+
+                    <!-- LQ 3 -->
+                    <div class="question-card p-6 rounded-xl border border-slate-200 hover:border-organic-300 hover:shadow-lg hover:bg-organic-50/10 transition-all bg-white">
+                        <div class="flex items-start gap-5">
+                            <div class="bg-slate-900 text-white h-10 w-10 flex items-center justify-center rounded-lg font-bold text-sm shrink-0 shadow-md font-heading">Q3</div>
+                            <div class="w-full">
+                                <h3 class="text-xl font-heading font-semibold text-slate-900 leading-snug mb-3">Benzene & Orientation</h3>
+                                <ul class="space-y-2 text-slate-700 font-sans">
+                                    <li class="flex gap-2"><span class="font-bold text-organic-600">a)</span> Explain why the –CH₃ group activates the benzene ring.</li>
+                                    <li class="flex gap-2"><span class="font-bold text-organic-600">b)</span> Discuss the ortho and para directing effect of the methyl group with resonating structures.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LQ 4 -->
+                    <div class="question-card p-6 rounded-xl border border-slate-200 hover:border-organic-300 hover:shadow-lg hover:bg-organic-50/10 transition-all bg-white">
+                        <div class="flex items-start gap-5">
+                            <div class="bg-slate-900 text-white h-10 w-10 flex items-center justify-center rounded-lg font-bold text-sm shrink-0 shadow-md font-heading">Q4</div>
+                            <div class="w-full">
+                                <h3 class="text-xl font-heading font-semibold text-slate-900 leading-snug mb-3">Comparison Question</h3>
+                                <p class="text-slate-800 font-sans mb-3">Compare alkanes, alkenes, and benzene with respect to:</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-slate-100 px-3 py-1 rounded text-sm font-medium border border-slate-200">Type of bonds</span>
+                                    <span class="bg-slate-100 px-3 py-1 rounded text-sm font-medium border border-slate-200">Reactivity</span>
+                                    <span class="bg-slate-100 px-3 py-1 rounded text-sm font-medium border border-slate-200">Type of reactions they undergo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer for Exam -->
+        <div class="text-center py-12 opacity-0 animate-slide-up delay-300">
+            <p class="text-slate-500 font-heading italic text-lg mb-6">"Chemistry is the melody you can play on vibrating strings."</p>
+            <div class="inline-block bg-white px-8 py-4 rounded-full shadow-sm border border-slate-200 hover:shadow-md transition-shadow cursor-default">
+                <span class="text-slate-800 font-bold tracking-wide font-heading">Good Luck!</span>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="bg-white border-t border-slate-200 py-10 no-print">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm font-medium font-heading">© 2026 Examify. Powered by Faizan Ali. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Timer Logic
+        function startTimer(duration, display) {
+            var timer = duration, hours, minutes, seconds;
+            setInterval(function () {
+                hours = parseInt(timer / 3600, 10);
+                minutes = parseInt((timer % 3600) / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                hours = hours < 10 ? "0" + hours : hours;
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                display.textContent = hours + ":" + minutes + ":" + seconds;
+
+                if (--timer < 0) {
+                    timer = duration;
+                    // Optional: visual alert when time is low
+                    if(duration === 0) display.classList.add('text-red-600');
+                }
+            }, 1000);
+        }
+
+        window.onload = function () {
+            var ninetyMinutes = 60 * 90,
+                display = document.querySelector('#timer');
+            startTimer(ninetyMinutes, display);
+        };
+    </script>
+</body>
+</html>
